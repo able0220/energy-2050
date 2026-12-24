@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에너지 결재실 2050</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--desk:#12283d;--desk2:#1d3b56;--doc:#fff;--ink:#17222e;--mute:#55636f;--rule:#cfd8df;--stamp:#c9321f;--gold:#ffd24a;--leaf:#1f7f49;--sky:#dcecf5;--bad:#c9321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:#eef4f8;font-family:'IBM Plex Sans KR','Malgun Gothic',sans-serif;line-height:1.55;word-break:keep-all}
+h1,h2,h3,.hd{font-family:'Black Han Sans','Malgun Gothic',sans-serif;font-weight:400;margin:0;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:1060px;margin:0 auto;padding:12px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.top h1{font-size:21px}.top button{background:none;border:1px solid #6f8ba3;border-radius:8px;padding:4px 12px}
+#scene{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--desk2);border-radius:0 0 14px 14px;margin-bottom:14px}
+.stat{padding:8px 14px;border-left:1px solid #34546f}.stat:first-child{border:0}
+.stat small{display:block;font-size:13px;color:#c3d3df}.stat b{font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .m{height:6px;border-radius:6px;background:#0c1c2b;overflow:hidden;margin-top:3px}.stat .m i{display:block;height:100%;transition:width .5s}
+.steps{display:flex;gap:6px;font-size:14px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.steps span{padding:3px 12px;border-radius:99px;background:var(--desk2);color:#c3d3df}.steps .on{background:var(--gold);color:var(--ink);font-weight:600}
+.steps em{margin-left:auto;font-style:normal}
+.paper{background:var(--doc);color:var(--ink);border-radius:6px;padding:22px 26px}
+.from{color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.paper h2{font-size:27px;margin-bottom:8px;text-wrap:balance}
+.paper p{margin:8px 0;max-width:68ch}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.say div{background:var(--sky);border-radius:10px;padding:10px 14px;font-size:15px}.say b{display:block;font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.opt{text-align:left;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.opt:hover:not(:disabled){background:#fff6d8}.opt b{font-size:17px}
+.fx{display:flex;flex-wrap:wrap;gap:4px;font-size:13px}.fx i{font-style:normal;border-radius:5px;padding:1px 7px;background:#e4f3e9;color:#14592f}.fx i.neg{background:#fbe5e1;color:#96210f}.fx i.neu{background:#e9edf0;color:var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.line{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.line .ic{font-size:23px}.line b{font-size:16px}.line small{display:block;font-size:13px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-size:19px;line-height:1}.qty b{min-width:22px;text-align:center}
+.grp{font-size:14px;font-weight:600;margin:14px 0 0;color:var(--leaf)}
+.side{background:var(--sky);border-radius:10px;padding:14px 16px;align-self:start;position:sticky;top:10px}
+.side dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:8px 0;font-size:15px}.side dt{color:#35434f}.side dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pw{position:relative;height:20px;background:#fff;border-radius:5px;display:flex;overflow:hidden}.pw i{height:100%}.pw u{position:absolute;top:0;bottom:0;width:3px;background:var(--stamp)}
+.warn{color:var(--bad);font-weight:600}.good{color:var(--leaf);font-weight:600}
+.go{font-family:'Black Han Sans','Malgun Gothic',sans-serif;font-size:19px;background:var(--stamp);color:#fff;border:0;border-radius:10px;padding:11px 24px;width:100%;margin-top:10px}
+.go:hover:not(:disabled){background:#a92717}
+.news .mast{display:flex;justify-content:space-between;align-items:end;border-bottom:4px double var(--ink);padding-bottom:6px;margin-bottom:14px;font-size:14px}.news .mast .hd{font-size:24px}
+.news h2{font-size:clamp(28px,5vw,44px)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}.cols ul,.end ul{padding-left:20px;margin:6px 0}
+.delta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.delta div{border-top:3px solid var(--ink);padding-top:5px;font-size:14px}.delta b{display:block;font-size:21px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.role{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:16px;text-align:left}.role:hover{background:#fff6d8}.role .e{font-size:40px;display:block}.role b{font-size:21px;display:block}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.book div{border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:14px}.book .no{color:var(--mute);background:#f0f3f5}
+.end .big{font-size:58px;line-height:1.1}
+.log{font-size:15px}.log li{margin:3px 0}
+.lesson{background:var(--sky);border-radius:10px;padding:12px 16px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sec{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px;width:100%;margin-top:10px}
+.spin{animation:sp 5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}
+.smoke{animation:sm 4s ease-out infinite}@keyframes sm{from{transform:translateY(0);opacity:.75}to{transform:translateY(-38px);opacity:0}}
+.stampin{animation:st .35s}@keyframes st{from{transform:scale(1.04);opacity:0}}
+@media(max-width:720px){.stats{grid-template-columns:repeat(6,1fr)}.stat{grid-column:span 2;padding:6px 10px;border:0}.stat:nth-child(n+4){grid-column:span 3}.stat b{font-size:18px}
+.paper{padding:16px}.paper h2{font-size:23px}.plan,.cols,.say,.two{grid-template-columns:minmax(0,1fr)}.delta{grid-template-columns:1fr 1fr}.side{position:static}.roles{grid-template-columns:1fr}.steps em{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><h1>에너지 결재실 2050</h1><button id="menu">처음으로</button></div>
+  <svg id="scene" viewBox="0 0 1000 230" role="img" aria-label="현재 나라의 모습"></svg>
+  <div class="stats" id="stats"></div>
+  <div class="steps" id="steps"></div>
+  <main id="main" class="paper"></main>
+</div>
+
+<script id="engine">
+/* ===== 규칙 (화면과 분리). 숫자 조절은 SRC 와 CONF 에서 ===== */
+const ROUNDS=8, VOTES=[3,6];
+const CONF={p:{money:30,support:58,income:26},c:{money:36,support:55,income:28}};
+const SRC={
+  coal:{n:'석탄발전소',i:'🏭',cost:9,pw:18,nat:-3,d:'날씨와 상관없이 안정적. 연료비와 탄소세가 계속 듦'},
+  solar:{n:'태양광',i:'☀️',cost:8,pw:9,nat:-2,re:1,d:'연료비 0. 넓은 땅이 필요하고 날씨를 탐'},
+  wind:{n:'풍력',i:'🌬️',cost:10,pw:12,nat:-3,re:1,d:'연료비 0. 산과 바다의 생태계에 영향'},
+  hydro:{n:'수력 댐',i:'💧',cost:13,pw:16,nat:-8,re:1,d:'안정적인 재생에너지. 계곡이 물에 잠김'},
+  ess:{n:'전력 저장장치',i:'🔋',cost:7,d:'날씨 타는 전기를 버리지 않게 저장'},
+  save:{n:'건물 효율 개선',i:'🏠',cost:7,max:4,d:'새 발전소 없이 전력 수요 -7'},
+  forest:{n:'숲·습지 복원',i:'🌲',cost:6,nat:7,d:'자연 +7. 재난 피해도 줄여 줌'},
+  prep:{n:'재난 대비',i:'🛟',cost:6,max:3,d:'재난 피해 -20%'},
+  close:{n:'석탄발전소 폐쇄',i:'⛔',cost:3,d:'발전량 -18, 탄소 감소. 일자리 반발로 지지 -3'},
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fix(s){s.support=clamp(Math.round(s.support),0,100);s.nature=clamp(Math.round(s.nature),0,100);s.money=Math.round(s.money);s.temp=Math.round(s.temp*100)/100;for(const k of['coal','solar','wind','hydro','ess'])s[k]=Math.max(0,s[k]);s.prep=clamp(s.prep,0,3);s.save=clamp(s.save,0,4);return s}
+function newGame(role,rand=Math.random){
+  const s={v:3,world:WK[Math.floor(rand()*WK.length)],after:null,role,round:1,phase:'doc',money:CONF[role].money,support:CONF[role].support,nature:60,temp:1.3,coal:5,solar:1,wind:0,hydro:1,ess:0,save:0,prep:0,rd:0,flags:{},plan:{},log:[],deck:[],news:null,end:null,disasters:0,blackouts:0,hist:[]};
+  const pool=Object.keys(EV).filter(k=>!EV[k].after&&(!EV[k].r||EV[k].r===role));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  s.deck=pool;s.ev=draw(s);return s}
+function draw(s){const f=Object.keys(EV).find(k=>{const a=EV[k].after;return a&&!s.flags['did_'+k]&&s.flags[a[0]]&&s.round>=s.flags[a[0]]+a[1]});
+  if(f){s.flags['did_'+f]=1;return f}
+  let i=s.deck.findIndex(k=>!EV[k].when||EV[k].when(s));if(i<0)i=0;return s.deck.splice(i,1)[0]}
+const NAMES={money:'재정',support:'지지',nature:'자연',coal:'석탄발전소',solar:'태양광',wind:'풍력',hydro:'수력 댐',ess:'저장장치',prep:'재난 대비',save:'건물 효율',rd:'재생에너지 기술'};
+function optFx(o,s){return typeof o.fx==='function'?o.fx(s):o.fx}
+function canChoose(s,o){const m=optFx(o,s).money||0;return m>=0||s.money+m>=0}
+function decide(s,i,rand=Math.random){const e=EV[s.ev],o=e.o[i],fx=optFx(o,s);for(const k in fx)s[k]+=fx[k];if(o.flag)s.flags[o.flag]=s.round;
+  const w=TW[s.ev+i],l={y:year(s),t:e.t,c:o.t};s.log.push(l);s.plan={};s.after=null;
+  if(w){const p=chance(s,w),ok=rand()<p,r=ok?w.good:w.bad;for(const k in r[1])s[k]+=r[1][k];l.r=ok?'행운':'시련';s.after={c:o.t,ok,p,t:r[0],fx:r[1]};s.phase='after'}else s.phase='plan';
+  fix(s);if(!w&&s.support<=0)finish(s,'out')}
+function proceed(s){s.after=null;if(s.support<=0)finish(s,'out');else s.phase='plan'}
+const chance=(s,w)=>clamp(typeof w.p==='function'?w.p(s):w.p,.1,.9);
+const won=s=>s.round>=3?s.world:'';
+const year=s=>2026+(s.round-1)*3;
+function price(s,k){let c=SRC[k].cost;if(SRC[k].re)c*=Math.pow(.96,s.round-1)*Math.pow(.87,s.rd)*(won(s)==='tech'?.8:1);return Math.max(2,Math.round(c))}
+const planCost=s=>Object.keys(s.plan).reduce((a,k)=>a+price(s,k)*s.plan[k],0);
+function canAdd(s,k){if(s.money-planCost(s)<price(s,k))return false;const q=(s.plan[k]||0);if(k==='close')return q<s.coal;if(SRC[k].max)return s[k]+q<SRC[k].max;return true}
+function applied(s){const t=structuredClone(s);t.money-=planCost(s);
+  for(const k in s.plan){const q=s.plan[k];if(k==='close'){t.coal-=q;t.support-=q*(s.flags.just?1:3);continue}
+    if(k in t)t[k]+=q;let nat=SRC[k].nat||0;if(k==='solar'&&s.flags.roof)nat=0;t.nature+=nat*q}
+  return fix(t)}
+function flow(s,wx=1){
+  const vary=(s.solar*9+s.wind*12)*wx,hyd=s.hydro*16,coal=s.coal*18,tot=vary+hyd+coal;
+  const waste=tot?clamp(vary/tot-.35-s.ess*.13,0,.6):0,use=vary*(1-waste);
+  const demand=100+7*(s.round-1)-7*s.save,supply=use+hyd+coal,ratio=supply/demand;
+  const W=won(s),tax=s.coal*(.15+.17*s.round)*(W==='coop'?1.3:1),fuel=s.coal*1.5*(W==='fuel'?1.7:1),up=(s.solar+s.wind+s.hydro+s.ess)*.25;
+  const inc=CONF[s.role].income*(W==='slump'?.88:1)*Math.min(1,ratio)*(1+Math.min(1,ratio)*.02*(s.round-1)),sell=Math.min(4,Math.max(0,supply-demand)*.12);
+  const net=Math.round(inc+sell-tax-fuel-up);
+  const heat=Math.max(0,.025+s.coal*.023-Math.max(0,s.nature-50)*.0006)*(W==='hot'?1.3:W==='coop'?.8:1);
+  const risk=clamp(.18+(s.temp-1.3)*.6+(50-s.nature)*.004,.1,.92);
+  return{solar:s.solar*9*wx*(1-waste),wind:s.wind*12*wx*(1-waste),hydro:hyd,coal,demand,supply:Math.round(supply),ratio,waste:Math.round(vary*waste),tax:Math.round(tax),fuel:Math.round(fuel),net,heat,risk,share:tot?Math.round(100*(use+hyd)/Math.max(1,supply)):0}}
+const DIS=[['폭염','🥵','도시가 달아올랐다'],['집중호우','🌊','강이 넘쳤다'],['슈퍼태풍','🌀','해안이 무너졌다'],['대형 산불','🔥','산이 사흘째 타고 있다'],['극심한 가뭄','🏜️','저수지가 바닥났다']];
+function advance(s,rand=Math.random){
+  const before={money:s.money,support:s.support,nature:s.nature,temp:s.temp};
+  for(const k in s.plan)if(!s.plan[k])delete s.plan[k];
+  const t=applied(s);t.plan={};Object.assign(s,t);
+  const f=flow(s,.88+rand()*.2);s.temp+=f.heat;s.nature-=s.coal*.45;s.money+=f.net;
+  let ds=f.ratio<.985?-Math.ceil(3+(1-f.ratio)*75):2;
+  if(s.role==='c')ds+=clamp(Math.round((f.net-12)*.5),-5,4)+(s.nature<35?-3:0);else ds+=(s.nature>=65?2:s.nature<40?-4:0)+(s.temp>=2?-2:0);
+  if(s.money<0)ds-=5;s.support+=ds;
+  const n={y0:year(s),y1:year(s)+3,f,black:f.ratio<.985,dis:null,facts:[]};if(n.black)s.blackouts++;
+  if(rand()<f.risk){const d=DIS[Math.floor(rand()*DIS.length)],sev=1+(s.temp-1.3)*1.7,def=(1-.2*s.prep)*(s.nature>=60?.8:1);
+    const lm=Math.round(5*sev*def),lp=Math.round(4*sev*def),ln=Math.round(2.5*sev*def);s.money-=lm;s.support-=lp;s.nature-=ln;s.disasters++;
+    n.dis={n:d[0],i:d[1],h:d[2],lm,lp,ln,def:Math.round((1-def)*100)};
+    if(sev>1.7&&s.prep<2&&rand()<.6){const k=['wind','solar','ess'].filter(k=>s[k]>0)[0];if(k){s[k]--;n.dis.lost=SRC[k].n}}}
+  fix(s);n.d={money:s.money-before.money,support:s.support-before.support,nature:s.nature-before.nature,temp:Math.round((s.temp-before.temp)*100)/100};
+  s.hist.push({temp:s.temp,coal:s.coal,nature:s.nature});
+  if(VOTES.includes(s.round))n.vote={need:42,got:s.support,ok:s.support>=42};
+  if(s.round===2)n.world=s.world;
+  s.news=n;s.phase='news';
+  if(s.support<=0||(n.vote&&!n.vote.ok))s.pendingEnd='out';else if(s.money<-12)s.pendingEnd='broke';else if(s.round===ROUNDS)s.pendingEnd='final'}
+function nextRound(s){if(s.pendingEnd){finish(s,s.pendingEnd);return}s.round++;s.ev=draw(s);s.phase='doc'}
+function finish(s,why,rand=Math.random){s.phase='end';s.end=why==='final'?judge(s):why;const e=EPI[s.end];s.epi=rand()<clamp(e[0](s),.15,.85)?0:1}
+function judge(s){const f=flow(s),short=f.ratio<.985||s.blackouts>=4;
+  if(short)return'dark';
+  if(s.temp>=2.3)return s.money>=25?'ash':'storm';
+  if(s.coal<=1){if(s.nature<42)return'hollow';if(s.nature>=58&&s.support>=55&&s.temp<=2)return'green';return'clean'}
+  return'half'}
+const ENDS={
+  green:['🌏','함께 사는 나라','전기, 경제, 자연을 모두 지켜냈습니다. 다른 나라들이 이 전환을 배우러 옵니다.','재생에너지와 저장장치, 절약과 숲 복원을 함께 추진했기 때문에 가능했습니다.'],
+  clean:['🌤️','깨끗한 새 출발','석탄과는 작별했지만, 전환 과정에서 사람이나 자연이 치른 대가가 남았습니다.','에너지 전환은 발전소만 바꾸는 일이 아닙니다. 지역 주민과 생태계도 함께 돌봐야 합니다.'],
+  hollow:['🪫','초록을 잃은 녹색 국가','석탄은 사라졌지만 산과 계곡도 사라졌습니다. 깨끗한 전기를 위해 자연을 내주었습니다.','재생에너지도 공짜가 아닙니다. 어디에, 어떻게 짓느냐가 얼마나 짓느냐만큼 중요합니다.'],
+  half:['⚖️','절반의 전환','급한 불은 껐지만 석탄에 여전히 기대고 있습니다. 숙제는 다음 세대로 넘어갔습니다.','탄소는 쌓이기 때문에, 같은 양을 줄여도 일찍 줄일수록 효과가 큽니다.'],
+  ash:['🏙️','잿빛 번영','금고는 가득 찼지만 창문을 열 수 없습니다. 재난은 해마다 거세집니다.','석탄 전기가 싸 보였던 것은 재난과 건강 피해가 가격표에 없었기 때문입니다.'],
+  storm:['🌪️','재난의 시대','벌어들인 돈을 복구에 모두 쏟아붓는 악순환에 빠졌습니다.','기온이 오를수록 재난 비용도 커집니다. 예방은 복구보다 싼 투자입니다.'],
+  dark:['🕯️','불 꺼진 나라','전기가 모자라 공장과 병원이 멈췄습니다. 전환의 속도와 순서가 어긋났습니다.','대체할 전기를 먼저 준비한 뒤 석탄을 닫아야 합니다. 저장장치와 절약도 발전소만큼 중요합니다.'],
+  out:['📦','짐을 싼 지도자','더는 신임을 얻지 못해 자리에서 물러났습니다. 계획은 책상 위에 남았습니다.','좋은 정책도 사람들의 동의가 없으면 이어질 수 없습니다.'],
+  broke:['💸','텅 빈 금고','감당할 수 없는 빚으로 모든 사업이 중단되었습니다.','좋은 목표에도 지속 가능한 재정 계획이 필요합니다.'],
+};
+/* 판마다 하나가 무작위로 정해지고 3번째 임기부터 작용하는 세계 정세 */
+const WORLDS={
+  tech:['🔬','재생에너지 기술 혁신','태양광·풍력·수력 건설비가 20% 내려갑니다.'],
+  fuel:['⛽','국제 석탄값 폭등','석탄 연료비가 70% 오릅니다.'],
+  hot:['🔥','예상보다 빠른 온난화','기온이 30% 더 빨리 오릅니다.'],
+  coop:['🤝','세계 기후 협력 타결','기온 상승이 20% 느려지지만 탄소세가 30% 오릅니다.'],
+  slump:['📉','세계 경기 침체','수입이 12% 줄어듭니다.'],
+};
+const WK=Object.keys(WORLDS);
+/* 같은 선택도 확률에 따라 갈립니다. p=성공 확률(현재 나라 상태에 따라 변함), good/bad=[이야기, 효과]. 키는 서류이름+선택번호(0부터) */
+const TW={
+  coalnew0:{p:.5,good:['공장들이 몰려와 세금 수입이 늘었습니다.',{money:7}],bad:['미세먼지로 병원이 붐비고 주민들이 거리로 나왔습니다.',{support:-7,nature:-3}]},
+  coalnew1:{p:s=>.35+s.support/200,good:['절약 운동이 유행이 되어 온 나라가 동참했습니다.',{support:6}],bad:['“왜 우리만 참아야 하나”라는 불만이 터졌습니다.',{support:-5}]},
+  mudflat0:{p:.4,good:['단지가 관광 명소가 되어 지역이 살아났습니다.',{money:7,support:3}],bad:['갯벌이 사라지자 물고기가 줄고 어민들이 소송을 냈습니다.',{money:-5,support:-6}]},
+  mudflat1:{p:.65,good:['집집마다 참여해 지붕이 작은 발전소가 되었습니다.',{solar:1,support:4}],bad:['부실 시공이 드러나 고치는 데 돈이 더 들었습니다.',{money:-5}]},
+  dam0:{p:s=>.75-(s.temp-1.3)*.4,good:['댐이 큰 홍수를 막아냈습니다. 반대하던 사람들도 고개를 끄덕입니다.',{support:8}],bad:['긴 가뭄에 물이 말라 녹조가 번졌습니다.',{nature:-5,support:-4}]},
+  dam1:{p:.55,good:['사라진 줄 알았던 수달이 돌아왔습니다. 생태 관광객이 찾아옵니다.',{money:6,support:3}],bad:['보호구역에서 몰래 개발한 일이 들통났습니다.',{nature:-4,support:-3}]},
+  miners0:{p:.65,good:['광부들이 풍력 기술자가 되어 첫 발전기를 세웠습니다.',{wind:1}],bad:['교육을 마쳤지만 일자리가 부족해 실망이 큽니다.',{support:-6}]},
+  miners2:{p:.25,good:['마을이 스스로 협동조합을 세워 위기를 넘겼습니다.',{support:5}],bad:['전국 총파업으로 번졌습니다.',{money:-6,support:-3}]},
+  lab0:{p:s=>.5+s.rd*.1,good:['세계 최고 효율의 태양전지 개발에 성공했습니다!',{rd:1,support:3}],bad:['핵심 연구자가 해외로 떠나 성과가 늦어집니다.',{support:-3}]},
+  lab1:{p:.4,good:['다른 나라가 개발한 기술을 싸게 들여왔습니다.',{money:4}],bad:['경쟁국이 특허를 독점해 비싼 사용료를 냅니다.',{money:-5}]},
+  shelter0:{p:s=>.4+(s.temp-1.3)*.4,good:['한 달 뒤 큰비가 왔지만 새 배수로 덕분에 모두 무사했습니다.',{support:8}],bad:['재난이 오지 않자 “세금 낭비”라는 기사가 나왔습니다.',{support:-4}]},
+  shelter1:{p:s=>.65-(s.temp-1.3)*.4,good:['다행히 별일 없이 지나갔습니다.',{money:3}],bad:['낡은 배수로가 막혀 도심이 물에 잠겼습니다.',{money:-7,support:-6}]},
+  whale0:{p:.35,good:['고래들이 스스로 길을 바꿨습니다. 전문가들도 놀랐습니다.',{nature:4,money:3}],bad:['해변에 고래가 떠밀려 왔습니다. 사진이 전 세계로 퍼집니다.',{support:-9}]},
+  whale1:{p:.6,good:['바람이 예상보다 좋아 전기가 남아돕니다.',{money:7}],bad:['깊은 바다 공사가 늦어져 비용이 불어났습니다.',{money:-5}]},
+  price0:{p:.45,good:['사람들이 전기를 아끼기 시작해 수요가 줄었습니다.',{save:1}],bad:['물가가 함께 뛰어 촛불 집회가 열렸습니다.',{support:-6}]},
+  price1:{p:.7,good:['“공정한 인상”이라는 평가를 받았습니다.',{support:5}],bad:['지원금이 엉뚱한 사람에게 간 사실이 드러났습니다.',{support:-5,money:-2}]},
+  price2:{p:.4,good:['요금이 안정되자 가게들이 살아났습니다.',{money:5}],bad:['전력 회사 적자를 세금으로 메웠습니다.',{money:-6}]},
+  summit0:{p:.55,good:['연설이 화제가 되어 해외 녹색 투자가 들어왔습니다.',{money:7}],bad:['다른 나라들이 약속을 미뤄 우리만 앞서간 꼴이 되었습니다.',{support:-5}]},
+  summit2:{p:.3,good:['회의가 성과 없이 끝나 불참이 묻혔습니다.',{support:4}],bad:['“기후 악당”이라는 별명이 붙고 수출 계약이 취소됐습니다.',{money:-6}]},
+  youth0:{p:.7,good:['학생들이 심은 나무가 전국 운동으로 퍼졌습니다.',{nature:5,support:3}],bad:['봄 가뭄에 어린나무가 많이 말라 죽었습니다.',{nature:-6}]},
+  youth1:{p:.4,good:['정부가 이겼지만 판사는 더 노력하라고 당부했습니다.',{support:3}],bad:['역사적인 패소! 법원이 숲 복원을 명령했습니다.',{money:-6,nature:5,support:-4}]},
+  board0:{p:.6,good:['소문이 나며 새 투자자가 몰렸습니다.',{money:6}],bad:['“미래 준비가 없다”며 신용등급이 떨어졌습니다.',{money:-5}]},
+  board1:{p:s=>.5+s.rd*.1,good:['신기술이 대박을 터뜨려 회사 가치가 뛰었습니다.',{money:9,support:6}],bad:['시제품이 실패해 주주들이 술렁입니다.',{support:-5}]},
+  tech0:{p:.6,good:['소식을 들은 다른 기업들도 줄지어 계약했습니다.',{money:6}],bad:['고객이 계약 조건을 까다롭게 바꿨습니다.',{money:-4}]},
+  wash0:{p:.5,good:['광고 노래가 유행해 매출이 올랐습니다.',{money:5}],bad:['환경 단체가 곧바로 의심하기 시작했습니다.',{support:-6}]},
+  wash1:{p:.6,good:['시민들이 회사 숲으로 소풍을 옵니다. 진짜 홍보가 되었습니다.',{support:7}],bad:['병충해로 나무 일부를 잃었습니다.',{nature:-4}]},
+  border0:{p:.4,good:['협상 끝에 일부를 돌려받았습니다.',{money:5}],bad:['비용이 부담되어 수출 공장이 해외로 떠났습니다.',{money:-4,support:-3}]},
+  border1:{p:.65,good:['빈 발전소가 청년들의 문화 공간으로 다시 태어났습니다.',{support:6}],bad:['발전소를 닫은 마을의 상점들이 문을 닫았습니다.',{support:-4}]},
+  check1:{p:.5,good:['솔직한 사과에 한 번 더 기회를 얻었습니다.',{support:6}],bad:['“또 미루느냐”는 비판이 쏟아졌습니다.',{support:-5}]},
+  expose0:{p:.7,good:['진심이 통했습니다. 불매 운동이 멈췄습니다.',{support:7}],bad:['사과가 늦었다며 비판이 이어집니다.',{support:-4}]},
+  expose1:{p:.3,good:['다른 큰 뉴스에 묻혀 조용히 넘어갔습니다.',{support:10}],bad:['내부 고발까지 나와 벌금을 물었습니다.',{money:-7}]},
+};
+/* 결말마다 뒷이야기 2개: [첫 번째가 나올 확률, 이야기1, 이야기2] */
+const EPI={
+  green:[s=>.5+(s.support-70)/100,['세계의 교과서','이 나라의 전환 이야기가 전 세계 교과서에 실렸습니다. 수학여행 온 외국 학생들이 풍력발전기 앞에서 사진을 찍습니다.'],['조용한 영웅들','요란한 축하는 없었습니다. 하지만 새벽마다 돌아온 새소리에, 사람들은 무엇을 지켜냈는지 압니다.']],
+  clean:[s=>s.flags.just?.75:.35,['다시 켜진 탄광 마을','폐광 자리에 재생에너지 학교가 들어섰습니다. 첫 졸업생은 광부의 딸이었습니다.'],['남겨진 사람들','하늘은 맑아졌지만 옛 탄광 마을은 비었습니다. 마지막 주민의 편지가 책상에 놓여 있습니다.']],
+  hollow:[s=>.4,['돌려놓기 운동','시민들이 댐 하나를 허물고 강을 되살리기 시작했습니다. 늦었지만 새로운 시작입니다.'],['소리 없는 숲','발전기는 힘차게 도는데 새소리가 들리지 않습니다. 아이들은 갯벌을 사진으로만 배웁니다.']],
+  half:[s=>.35+(s.solar+s.wind)*.04,['이어받은 도장','당신의 보고서를 읽고 자란 다음 지도자가 남은 석탄발전소를 닫겠다고 선언했습니다.'],['되돌아간 시계','다음 지도자는 전환 계획을 취소했습니다. 절반의 전환은 쉽게 되돌려졌습니다.']],
+  ash:[s=>.45,['마스크를 쓴 아이들','가장 부유한 도시의 학교 운동장이 비어 있습니다. 쉬는 시간에도 공기청정기 곁을 떠날 수 없습니다.'],['떠나는 부자들','돈을 번 사람들이 먼저 맑은 나라로 떠났습니다. 남은 것은 굴뚝과 청구서입니다.']],
+  storm:[s=>.3+s.prep*.2,['서로를 구한 사람들','태풍이 지나간 밤, 이웃들이 서로를 구했습니다. 그들은 이제 정치를 바꾸려 합니다.'],['물에 잠긴 옛 수도','해안 도시를 포기하기로 했습니다. 지도에서 이름 하나가 지워졌습니다.']],
+  dark:[s=>.4+s.save*.1,['촛불 아래의 약속','어둠 속에서 마을마다 작은 태양광 발전소를 세우기 시작했습니다.'],['다시 불붙은 석탄','추위를 견디지 못한 사람들이 석탄 난로를 꺼냈습니다. 모든 노력이 처음으로 돌아갔습니다.']],
+  out:[s=>s.nature>=55?.65:.35,['역사의 재평가','10년 뒤 사람들은 당신의 계획이 옳았다고 말합니다. 다만 설득이 부족했습니다.'],['지워진 이름','후임자는 첫날 당신의 정책을 모두 취소했습니다. 책상 서랍에 도장만 남았습니다.']],
+  broke:[s=>.4,['시민들의 모금','시민들이 멈춘 풍력단지를 돈을 모아 사들였습니다. 이제 주인은 모두입니다.'],['팔려나간 바람','해외 기업이 발전소를 헐값에 가져갔습니다. 바람은 우리 것인데 전기는 비싸게 사 옵니다.']],
+};
+/* ===== 결재 서류. r: p=대통령, c=대표 전용 / after:[표시,몇 임기 뒤] = 과거 선택의 결과 ===== */
+const EV={
+  coalnew:{from:'산업 담당',t:'석탄발전소를 하나 더 지읍시다',p:'공장이 늘어 전기가 많이 필요합니다. 석탄발전소는 같은 돈으로 가장 많은 전기를 만듭니다.',a:'지금 당장 가장 효율적입니다.',b:'한번 지으면 수십 년간 탄소를 내뿜습니다.',o:[{t:'승인한다',fx:{coal:1,money:3,nature:-4},flag:'coal'},{t:'거절하고 절약 정책으로',fx:{money:-5,save:1}},{t:'결정을 미룬다',fx:{support:-6}}]},
+  mudflat:{from:'에너지 담당',t:'갯벌 위 초대형 태양광 단지',p:'철새가 쉬어 가는 갯벌을 메우면 태양광을 한꺼번에 크게 지을 수 있습니다.',a:'탄소를 줄이는 일이니 서둘러야 합니다.',b:'갯벌도 탄소를 저장합니다. 갯벌을 없애는 게 친환경일까요?',o:[{t:'갯벌에 짓는다',fx:{solar:3,nature:-13}},{t:'지붕과 주차장에 짓는다',fx:{money:-7,solar:1},flag:'roof'},{t:'짓지 않는다',fx:{nature:2,support:-3}}]},
+  dam:{from:'수자원 담당',t:'달빛계곡 댐 건설안',p:'댐을 지으면 안정적인 전기와 홍수 조절 능력을 얻습니다. 대신 마을 하나와 계곡이 물에 잠깁니다.',a:'날씨를 덜 타는 재생에너지입니다.',b:'그 계곡에만 사는 물고기가 있습니다.',o:[{t:'댐을 짓는다',fx:{hydro:1,nature:-10,support:-4}},{t:'계곡을 보호구역으로',fx:{nature:7,money:-3}}]},
+  miners:{from:'노동 담당',t:'탄광 마을의 편지',p:'“석탄을 줄이면 우리 가족은 어떻게 살아야 하나요?” 발전소 노동자 3천 명이 답을 기다립니다.',a:'재교육과 새 일자리를 마련해야 합니다.',b:'예산이 넉넉하지 않습니다.',o:[{t:'재교육과 일자리 보장',fx:{money:-8,support:7},flag:'just'},{t:'위로금만 지급',fx:{money:-3,support:-1}},{t:'답하지 않는다',fx:{support:-10}}]},
+  lab:{from:'과학기술 담당',t:'차세대 태양전지 연구실',p:'연구가 성공하면 재생에너지를 더 싸게 지을 수 있습니다. 결과는 당장 보이지 않습니다.',a:'미래의 비용을 줄이는 투자입니다.',b:'그 돈이면 지금 발전소를 짓습니다.',o:[{t:'과감히 투자한다',fx:{money:-9,rd:1}},{t:'이번에는 보류',fx:{money:2}}]},
+  shelter:{from:'재난안전 담당',t:'아직 오지 않은 재난',p:'기온이 오르며 폭우와 폭염이 잦아졌습니다. 배수로와 대피소를 고치자는 제안입니다.',a:'막은 재난은 뉴스에 나오지 않지만 가장 값진 성과입니다.',b:'아무 일도 없으면 낭비라고 비판받을 겁니다.',o:[{t:'지금 대비한다',fx:{money:-6,prep:1}},{t:'다른 곳에 쓴다',fx:{money:3,support:2}}]},
+  whale:{from:'해양 담당',t:'고래가 다니는 바다의 풍력단지',p:'바람이 가장 좋은 바다가 하필 고래의 이동 길목입니다.',a:'최고의 입지입니다. 포기하기 아깝습니다.',b:'30km만 옮기면 고래도 살고 발전도 됩니다.',o:[{t:'원래 자리에 짓는다',fx:{wind:2,nature:-9}},{t:'비용을 들여 옮겨 짓는다',fx:{money:-7,wind:2,nature:-2}},{t:'취소한다',fx:{support:-3,nature:2}}]},
+  price:{r:'p',from:'경제 장관',t:'전기요금, 올릴까요?',p:'전력 회사의 적자가 쌓였습니다. 요금을 올리면 절약은 늘지만 서민 부담이 커집니다.',a:'가격이 올라야 전기를 아껴 씁니다.',b:'가난한 집일수록 더 힘들어집니다.',o:[{t:'올린다',fx:{money:10,support:-10}},{t:'올리되 취약계층을 지원',fx:{money:5,support:-4}},{t:'동결한다',fx:{money:-6,support:4}}]},
+  summit:{r:'p',from:'외교 장관',t:'기후정상회의 연설문',p:'세계 앞에서 우리나라의 석탄 감축을 약속할 수 있습니다. 6년 뒤 이행 여부를 검증합니다.',a:'약속하면 투자가 따라옵니다.',b:'지키지 못하면 망신입니다.',o:[{t:'“석탄을 2기 이하로 줄이겠습니다”',fx:{support:6,money:4},flag:'pledge'},{t:'“노력하겠습니다”',fx:{support:-2}},{t:'불참한다',fx:{money:2,support:-6}}]},
+  youth:{r:'p',from:'법무 장관',t:'청소년들이 정부를 고소했습니다',p:'“기후 위기를 방치하는 것은 우리의 미래를 빼앗는 일입니다.” 재판이 전국의 관심을 받습니다.',a:'직접 만나 대화하시죠.',b:'한번 들어주면 요구가 끝이 없습니다.',o:[{t:'만나서 숲 복원을 약속한다',fx:{money:-6,nature:8,support:4}},{t:'끝까지 재판한다',fx:{money:-2,support:-7}}]},
+  board:{r:'c',from:'재무 이사',t:'주주들이 배당을 원합니다',p:'올해 이익을 주주에게 나눠 줄지, 회사의 미래에 투자할지 정해야 합니다.',a:'주주를 실망시키면 대표 자리도 위험합니다.',b:'지금 투자하지 않으면 10년 뒤가 없습니다.',o:[{t:'크게 배당한다',fx:{money:-9,support:12}},{t:'재생에너지 기술에 투자',fx:{money:-7,rd:1,support:-3}},{t:'현금으로 보관',fx:{support:-5,money:2}}]},
+  tech:{r:'c',from:'영업 이사',t:'IT 기업의 특별 주문',p:'“재생에너지로 만든 전기만 사겠습니다.” 큰 계약입니다. 6년 뒤 석탄이 2기 이하여야 합니다.',a:'세계 기업들의 요구가 바뀌고 있습니다.',b:'못 지키면 위약금을 내야 합니다.',o:[{t:'계약한다',fx:{money:9,support:4},flag:'pledge'},{t:'거절한다',fx:{support:-4}}]},
+  wash:{r:'c',from:'홍보 이사',t:'‘친환경 기업’ 광고 시안',p:'실제로 바뀐 것은 없지만 초록색 로고와 나무 그림이면 이미지가 좋아집니다.',a:'광고가 투자보다 훨씬 쌉니다.',b:'그걸 그린워싱이라고 부릅니다.',o:[{t:'광고를 내보낸다',fx:{money:-2,support:8},flag:'wash'},{t:'그 돈으로 진짜 숲을 만든다',fx:{money:-6,nature:8,support:1}},{t:'광고를 폐기한다',fx:{support:-1}}]},
+  border:{after:['coal',2],from:'무역 담당',t:'과거의 결정: 탄소 청구서가 도착했습니다',p:'예전에 승인한 석탄발전소 때문에 수출품에 탄소 비용이 붙었습니다.',a:'그때는 싸 보였는데, 나중에 내는 돈이었군요.',b:'지금이라도 닫는 게 낫습니다.',o:[{t:'비용을 낸다',fx:s=>({money:-Math.max(4,s.coal*2),support:-2})},{t:'석탄발전소 1기를 닫는다',fx:s=>({money:-3,coal:s.coal?-1:0,support:-3})}]},
+  check:{after:['pledge',2],from:'국제 검증단',t:'과거의 결정: 약속을 지키셨습니까?',p:'석탄발전소를 2기 이하로 줄이겠다던 약속을 확인하러 왔습니다.',a:'약속의 무게를 확인할 시간입니다.',b:'숫자는 거짓말을 하지 않습니다.',o:[{t:'결과를 공개한다',fx:s=>s.coal<=2?{money:14,support:10}:{money:-8,support:-12}},{t:'사과하고 기간을 늘린다',fx:{money:-5,support:-5}}]},
+  expose:{after:['wash',1],from:'언론 대응팀',t:'과거의 결정: 그린워싱이 들통났습니다',p:'기자가 광고와 실제 배출량을 비교한 기사를 냈습니다. 불매 운동이 번집니다.',a:'인정하고 실제로 바꿔야 합니다.',b:'조금만 버티면 잊힐 겁니다.',o:[{t:'사과하고 숲 복원에 투자',fx:{money:-9,nature:8,support:-3}},{t:'모르쇠로 버틴다',fx:{support:-16}}]},
+};
+</script>
+<script>
+const $=i=>document.getElementById(i),K='energyDesk2050';
+let s=null;
+const get=k=>{try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}};
+const sg=(n,d=0)=>(n>0?'+':n<0?'-':'')+Math.abs(n).toFixed(d);
+const R=()=>s.role==='p'?{who:'대통령님',sup:'지지율',vote:'국민 신임 투표',unit:'조',paper:'한빛일보'}:{who:'대표님',sup:'주주 신뢰',vote:'주주총회',unit:'억',paper:'한빛경제'};
+const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+function scene(v){
+  const h=clamp((v.temp-1.3)/1.3,0,1),n=v.nature/100,f=flow(v),lit=f.ratio>=.985,g=mix('b08a4a','4fae62',n),g2=mix('94703a','2f8a4c',n);let o='';
+  o+=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix('6bbbe8','b5482f',h)}"/><stop offset="1" stop-color="${mix('d9f0fa','f2b56b',h)}"/></linearGradient></defs><rect width="1000" height="230" fill="url(#sk)"/><circle cx="880" cy="48" r="${22+h*18}" fill="${mix('ffe27a','ff6a3a',h)}"/>`;
+  o+=`<path d="M0 165 Q120 60 250 140 T520 120 T800 135 T1000 95 V230 H0Z" fill="${g2}"/><path d="M0 185 Q250 150 500 172 T1000 160 V230 H0Z" fill="${g}"/>`;
+  for(let i=0;i<Math.round(v.nature/4);i++){const x=20+(i*197)%960,y=158+(i*37)%16;o+=`<path d="M${x} ${y-24} l9 24 h-18z" fill="${mix('6d7a35','1c6b3a',n)}"/>`}
+  for(let i=0;i<Math.min(v.wind,8);i++){const x=70+i*52,y=88+(i%2)*14;o+=`<path d="M${x} ${y} V${y+74}" stroke="#fff" stroke-width="4"/><g class="spin"><circle cx="${x}" cy="${y}" r="27" fill="none"/>${[0,120,240].map(a=>`<path d="M${x} ${y} l3 -26 l-6 0z" fill="#fff" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g>`}
+  for(let i=0;i<Math.min(v.hydro,4);i++)o+=`<path d="M${470+i*44} 176 l5 -34 h24 l5 34z" fill="#cfd6da"/><path d="M${483+i*44} 148 v28" stroke="#3b9be0" stroke-width="8"/>`;
+  [40,62,34,74,52,44].forEach((b,i)=>{const x=640+i*25;o+=`<rect x="${x}" y="${182-b}" width="22" height="${b}" fill="#31475c"/>`;for(let y=188-b;y<176;y+=11)for(const q of[4,13])o+=`<rect x="${x+q}" y="${y}" width="5" height="6" fill="${lit||(y+i+q)%3===0?'#ffe48a':'#1b2a38'}"/>`});
+  for(let i=0;i<Math.min(v.coal,9);i++){const x=806+(i%5)*38,y=i<5?186:206;o+=`<g fill="#7a7f85">${[0,1.3,2.6].map(d=>`<circle class="smoke" style="animation-delay:-${d+i*.4}s" cx="${x+9}" cy="${y-50}" r="9"/>`).join('')}</g><path d="M${x} ${y} l3 -42 h11 l3 42z" fill="#5d4a45"/><rect x="${x+15}" y="${y-18}" width="16" height="18" fill="#453733"/>`}
+  for(let i=0;i<Math.min(v.solar,14);i++){const x=250+(i%7)*44,y=i<7?196:214;o+=`<path d="M${x} ${y} l8 -13 h28 l-8 13z" fill="#1f4f9c" stroke="#dbe9ff" stroke-width="1.5"/>`}
+  const w=8+h*46;o+=`<path d="M0 ${230-w} q60 -8 120 0 t120 6 L${210+h*160} 230 H0Z" fill="#2d7fb8" opacity=".92"/>`;
+  $('scene').innerHTML=o}
+function header(v){
+  const r=R(),st=(l,x,p,c)=>`<div class="stat"><small>${l}</small><b>${x}</b><div class="m"><i style="width:${clamp(p,0,100)}%;background:${c}"></i></div></div>`,f=flow(v),c=(x,a,b)=>x<a?'#ff7a63':x<b?'#ffd24a':'#5fd08c';
+  $('stats').innerHTML=st('💰 재정',v.money+r.unit,v.money,c(v.money,5,15))+st('🙋 '+r.sup,v.support+'%',v.support,c(v.support,42,55))+st('🌲 자연',v.nature,v.nature,c(v.nature,40,58))+st('🌡️ 지구 기온',sg(v.temp,2)+'℃',(v.temp-1)/1.6*100,v.temp>=2.1?'#ff7a63':v.temp>=1.7?'#ffd24a':'#5fd08c')+st('⚡ 전력',f.supply+' / '+f.demand,f.ratio*80,c(f.ratio,.985,1.06));
+  const nv=VOTES.find(x=>x>=s.round);
+  $('steps').innerHTML=[['doc','1 결재'],['plan','2 예산'],['news','3 결과']].map(([k,t])=>`<span class="${s.phase===k||(k==='doc'&&s.phase==='after')?'on':''}">${t}</span>`).join('')+`<em>${s.phase==='end'?'임기 종료':`${year(s)}년 · ${s.round}/${ROUNDS}번째 임기${nv?` · ${r.vote}까지 ${nv-s.round?nv-s.round+'임기':'이번 임기'} (42% 필요)`:''}${won(s)?` · ${WORLDS[s.world][0]} ${WORLDS[s.world][1]}`:''}`}</em>`}
+const fxHtml=fx=>Object.keys(fx).filter(k=>fx[k]).map(k=>{const v=fx[k],bad=k==='coal'?v>0:v<0;return`<i class="${bad?'neg':''}">${k==='support'?R().sup:NAMES[k]} ${sg(v)}</i>`}).join('');
+function chips(o){const fx=optFx(o,s);if(s.ev==='check'&&typeof o.fx==='function')return'<i class="neu">약속을 지켰는지에 따라 결과가 갈립니다</i>';
+  const w=TW[s.ev+EV[s.ev].o.indexOf(o)];return fxHtml(fx)+(w?`<i class="neu">🎲 좋은 결과 ${Math.round(chance(s,w)*100)}%</i>`:'')+(o.flag?'<i class="neu">⏳ 나중에 영향</i>':'')}
+function render(top){
+  put('save',s&&s.phase!=='end'?s:null);
+  if(!s)return home();
+  document.querySelectorAll('.top button')[0].hidden=false;$('scene').style.display=$('stats').style.display=$('steps').style.display='';
+  const v=s.phase==='plan'?applied(s):s;scene(v);header(v);({doc,after,plan,news,end})[s.phase]();
+  if(top!==false){$('main').className='paper stampin '+(s.phase==='news'?'news':s.phase==='end'?'end':'');void $('main').offsetWidth;scrollTo({top:0})}}
+function doc(){const e=EV[s.ev];
+  $('main').innerHTML=`<div class="from"><span>올린 사람: ${e.from}</span><span>${R().who} 결재 바랍니다</span></div><h2>${e.t}</h2><p>${e.p}</p><div class="say"><div><b>의견 1</b>${e.a}</div><div><b>의견 2</b>${e.b}</div></div>
+  <div class="opts">${e.o.map((o,i)=>`<button class="opt" data-o="${i}" ${canChoose(s,o)||e.o.every(o=>!canChoose(s,o))?'':'disabled'}><b>${o.t}</b><span class="fx">${chips(o)}</span></button>`).join('')}</div>`;
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{decide(s,+b.dataset.o);render()})}
+function after(){const a=s.after;
+  $('main').innerHTML=`<div class="from"><span>그 후 이야기</span><span>${year(s)}년</span></div><p>나의 결재: <b>${a.c}</b></p><h2>${a.ok?'🍀':'⛈️'} ${a.t}</h2><div class="fx" style="font-size:15px;margin:12px 0">${fxHtml(a.fx)}</div><p>${a.ok?`좋은 결과가 나올 확률은 ${Math.round(a.p*100)}%였습니다.`:`나쁜 결과가 나올 확률은 ${100-Math.round(a.p*100)}%였습니다.`} 같은 결재를 해도 다음에는 다른 일이 벌어질 수 있습니다.</p><button class="go" id="pr">예산 짜러 가기</button>`;
+  $('pr').onclick=()=>{proceed(s);render()}}
+function plan(){const v=applied(s),f=flow(v),u=R().unit,bad=flow(v,.88),mx=Math.max(f.demand,f.supply)*1.05,C={solar:'#e9a800',wind:'#3fa7a0',hydro:'#2d7fb8',coal:'#4c4643'};
+  const line=k=>{const c=SRC[k],q=s.plan[k]||0,p=price(s,k),eff=c.pw?` · ${u==='조'?'1조':'1억'}당 전기 ${(c.pw/p).toFixed(1)}`:'',nat=c.nat&&c.pw?` · 자연 ${k==='solar'&&s.flags.roof?0:c.nat}`:'';
+    return`<div class="line"><span class="ic">${c.i}</span><div><b>${c.n} ${p}${u}</b>${k!=='forest'&&k!=='close'?` <span>보유 ${s[k]}${c.max?'/'+c.max:''}</span>`:''}<small>${c.pw?`발전 +${c.pw}${eff}${nat}<br>`:''}${k==='close'&&s.flags.just?'발전량 -18, 탄소 감소. 재교육 덕분에 지지 -1':c.d}</small></div><div class="qty"><button data-m="${k}" aria-label="${c.n} 줄이기" ${q?'':'disabled'}>−</button><b>${q}</b><button data-p="${k}" aria-label="${c.n} 늘리기" ${canAdd(s,k)?'':'disabled'}>+</button></div></div>`};
+  $('main').innerHTML=`<div class="from"><span>${year(s)}~${year(s)+3}년 예산안</span><span>쓸 수 있는 돈 <b>${s.money-planCost(s)}${u}</b></span></div><div class="plan"><div><h2>무엇에 투자할까요?</h2><p class="grp">전기 만들기</p>${['coal','solar','wind','hydro'].map(line).join('')}<p class="grp">효율과 자연 지키기</p>${['ess','save','forest','prep','close'].map(line).join('')}</div>
+  <div class="side"><h3>3년 뒤 예상</h3><div class="pw" style="margin-top:8px">${Object.keys(C).map(k=>`<i style="width:${f[k]/mx*100}%;background:${C[k]}"></i>`).join('')}<u style="left:${f.demand/mx*100}%"></u></div><small>노랑 태양광 · 청록 풍력 · 파랑 수력 · 검정 석탄 · 빨간 선 필요량</small>
+  <dl><dt>전력 공급 / 필요</dt><dd class="${f.ratio<.985?'warn':''}">${f.supply} / ${f.demand}</dd><dt>재생에너지 비율</dt><dd>${f.share}%</dd>${f.waste?`<dt>저장 못 해 버리는 전기</dt><dd class="warn">${f.waste}</dd>`:''}<dt>예상 수지</dt><dd>${sg(f.net)}${u}</dd><dt>그중 석탄 연료·탄소세</dt><dd>-${f.fuel+f.tax}${u}</dd><dt>기온 상승</dt><dd>${sg(f.heat,2)}℃</dd><dt>재난 발생 확률</dt><dd class="${f.risk>.5?'warn':''}">${Math.round(f.risk*100)}%</dd></dl>
+  <p class="${f.ratio<.985||bad.ratio<.985?'warn':'good'}">${f.ratio<.985?'전기가 부족합니다. 정전이 일어납니다.':bad.ratio<.985?'날씨가 나쁘면 정전될 수 있습니다.':'날씨가 나빠도 전기는 충분합니다.'}</p><button class="go" id="ok">결재 도장 찍기</button></div></div>`;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(canAdd(s,k)){s.plan[k]=(s.plan[k]||0)+1;render(false);refocus('p',k)}});
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;if(s.plan[k]){s.plan[k]--;render(false);refocus('m',k)}});
+  $('ok').onclick=()=>{advance(s);render()}}
+function refocus(t,k){const b=document.querySelector(`[data-${t}="${k}"]`);if(b)b.focus({preventScroll:true})}
+function news(){const n=s.news,r=R(),d=n.dis,f=n.f;
+  const h=n.vote&&!n.vote.ok?`${r.vote} 부결, 지도부 교체`:n.black&&d?`${d.n}에 정전까지, 나라가 멈췄다`:d?`${d.i} ${d.n}, ${d.h}`:n.black?'전국 대정전, 신호등도 꺼졌다':s.coal===0?'굴뚝 연기 사라진 첫해':f.share>=60?'전기 절반 이상이 햇빛과 바람':s.coal>=6?'밤낮없이 도는 석탄발전소':s.nature>=65?'돌아온 철새, 숲이 살아난다':'조용한 3년, 다음 과제는?';
+  const li=[`필요한 전기 ${f.demand} 중 ${f.supply}을 공급했습니다.${n.black?' 부족한 만큼 공장과 병원이 멈췄습니다.':''}`,`석탄 연료비와 탄소세로 ${f.fuel+f.tax}${r.unit}이 나갔습니다.`];
+  if(f.waste)li.push(`저장장치가 모자라 재생에너지 ${f.waste}만큼을 버렸습니다.`);
+  if(d)li.push(`${d.n} 피해: 재정 -${d.lm}, ${r.sup} -${d.lp}, 자연 -${d.ln}.${d.def?` 대비와 숲이 피해를 ${d.def}% 막았습니다.`:' 대비 시설이 없어 피해가 그대로 왔습니다.'}${d.lost?` ${d.lost} 1곳이 부서졌습니다.`:''}`);
+  $('main').innerHTML=`<div class="mast"><span class="hd">${r.paper}</span><span>${n.y1}년 1월 1일</span></div><h2>${h}</h2><div class="delta">${[['재정',sg(n.d.money)+r.unit],[r.sup,sg(n.d.support)],['자연',sg(n.d.nature)],['기온',sg(n.d.temp,2)+'℃']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')}</div><div class="cols"><div><h3>지난 3년의 기록</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>기후 해설</h3><p>${d?`평균 기온이 ${s.temp.toFixed(2)}℃ 올랐습니다. 기온이 높을수록 극한 재난은 잦아지고 강해집니다.`:`이번에는 큰 재난이 없었습니다. 하지만 재난 확률은 ${Math.round(f.risk*100)}%였습니다.`}</p></div></div>
+  ${n.world?`<div class="lesson"><b>${WORLDS[n.world][0]} 세계 속보: ${WORLDS[n.world][1]}</b><br>다음 임기부터 ${WORLDS[n.world][2]} 이 정세는 게임을 새로 시작할 때마다 달라집니다.</div>`:''}
+  ${n.vote?`<div class="lesson"><b>${r.vote}: ${n.vote.got}%</b> (통과 기준 42%) ${n.vote.ok?'신임을 얻어 임기를 이어갑니다.':'신임을 얻지 못했습니다.'}</div>`:''}<button class="go" id="nx">${s.pendingEnd?'결말 보기':'다음 임기로'}</button>`;
+  $('nx').onclick=()=>{nextRound(s);render()}}
+const STYLE=()=>{const L=[['석탄 의존형',s.coal*1.4],['재생에너지 개척형',(s.solar+s.wind+s.hydro)/2.2],['자연 보호형',(s.nature-40)/7],['안전 대비형',s.prep*1.6],['알뜰 효율형',(s.save+s.ess)*1.1]];return L.sort((a,b)=>b[1]-a[1])[0][0]};
+function end(){const e=ENDS[s.end],ep=EPI[s.end][s.epi+1],id=s.end+s.epi,seen=new Set(get('ends2')||[]),fresh=!seen.has(id);seen.add(id);put('ends2',[...seen]);
+  $('main').innerHTML=`<div class="big">${e[0]}</div><h2>${e[1]}${fresh?' <small style="font-size:15px;color:var(--stamp)">새 이야기!</small>':''}</h2><p>${e[2]}</p><div class="lesson"><b>뒷이야기: ${ep[0]}</b><br>${ep[1]}</div><p>세계 정세: <b>${WORLDS[s.world][0]} ${WORLDS[s.world][1]}</b> · 나의 경영 유형: <b>${STYLE()}</b></p>
+  <div class="delta"><div>재정<b>${s.money}${R().unit}</b></div><div>${R().sup}<b>${s.support}%</b></div><div>자연<b>${s.nature}</b></div><div>기온<b>${sg(s.temp,2)}℃</b></div></div>
+  <div class="lesson"><b>이번 임기가 남긴 교훈</b><br>${e[3]}</div>
+  <div class="cols"><div><h3>내가 찍은 도장</h3><ul class="log">${s.log.map(l=>`<li>${l.y}년 ${l.t.replace('과거의 결정: ','')} → <b>${l.c}</b>${l.r?(l.r==='행운'?' 🍀':' ⛈️'):''}</li>`).join('')}</ul></div><div><h3>함께 이야기해 봅시다</h3><ul><li>다시 한다면 어떤 결재를 바꾸고 싶나요?</li><li>석탄이 싸 보였던 이유는 무엇일까요?</li><li>운이 나빴던 순간, 미리 준비했다면 무엇이 달라졌을까요?</li><li>재생에너지를 지을 때 자연은 어떻게 지킬까요?</li></ul><p>겪은 재난 ${s.disasters}번 · 정전 ${s.blackouts}번 · 남은 석탄발전소 ${s.coal}기</p></div></div>
+  <div class="two"><button class="go" id="re">다른 선택으로 다시</button><button class="sec" id="cp">결과 복사하기</button></div>${book(seen)}`;
+  $('re').onclick=()=>{s=null;render()};
+  $('cp').onclick=async()=>{const t=`[에너지 결재실 2050] ${s.role==='p'?'대통령':'대표'} 결과: ${e[1]} - ${ep[0]} (${STYLE()}, ${WORLDS[s.world][1]})\n재정 ${s.money} / ${R().sup} ${s.support}% / 자연 ${s.nature} / 기온 ${sg(s.temp,2)}℃\n${s.log.map(l=>`${l.y} ${l.t} → ${l.c}${l.r?` (${l.r})`:''}`).join('\n')}`;
+    let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(y){}a.remove()}$('cp').textContent=ok?'복사했습니다':'복사하지 못했습니다'}}
+const book=seen=>`<h3 style="margin-top:20px">이야기 도감 ${seen.size}/${Object.keys(ENDS).length*2}</h3><div class="book">${Object.keys(ENDS).map(k=>{const q=[0,1].filter(j=>seen.has(k+j));return q.length?`<div><b>${ENDS[k][0]} ${ENDS[k][1]}</b>${[0,1].map(j=>`<br>${seen.has(k+j)?EPI[k][j+1][0]:'🔒 다른 뒷이야기'}`).join('')}</div>`:'<div class="no">🔒 아직 못 본 결말</div>'}).join('')}</div>`;
+function home(){
+  $('stats').style.display=$('steps').style.display='none';$('menu').hidden=true;
+  scene({role:'p',round:1,temp:1.3,nature:70,coal:3,solar:5,wind:4,hydro:1,ess:1,save:0});$('main').className='paper';
+  $('main').innerHTML=`<h2>당신의 도장 하나가 2050년을 바꿉니다</h2><p>2026년, 한빛나라의 전기는 대부분 석탄에서 나옵니다. 석탄은 싸고 안정적이지만 지구를 데우고, 재생에너지는 깨끗하지만 땅과 돈과 준비가 필요합니다. 8번의 임기 동안 전기, 경제, 자연을 함께 지켜 보세요.</p>
+  <div class="roles"><button class="role" data-r="p"><span class="e">🏛️</span><b>대통령으로 시작</b>국민의 지지를 얻으며 나라 전체를 이끕니다. 자연과 안전이 지지율을 좌우합니다.</button><button class="role" data-r="c"><span class="e">🏢</span><b>에너지 기업 대표로 시작</b>주주의 신뢰를 지키며 회사를 바꿉니다. 이익이 신뢰를 좌우합니다.</button></div>
+  <h3>진행 방법</h3><ul><li><b>1 결재:</b> 서류를 읽고 선택합니다. 🎲 표시는 결과가 갈릴 수 있다는 뜻이고, 나라의 상태에 따라 확률이 바뀌기도 합니다. 어떤 선택은 몇 년 뒤 되돌아옵니다.</li><li><b>2 예산:</b> 발전소, 저장장치, 숲, 재난 대비에 돈을 나눕니다. 남은 돈은 다음 임기로 넘어갑니다.</li><li><b>3 결과:</b> 신문으로 3년간의 결과를 확인합니다. 기온이 오르면 재난도 잦아집니다.</li></ul>
+  <p style="font-size:14px;color:var(--mute)">가상의 나라와 숫자를 사용한 교육용 게임입니다. 실제 기온은 한 나라가 아니라 전 세계의 배출이 함께 결정합니다. 이 게임에서는 세계가 우리의 선택을 따라온다고 가정합니다.</p>${book(new Set(get('ends2')||[]))}`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{s=newGame(b.dataset.r);render()})}
+$('menu').onclick=()=>{if(s.phase==='end'||confirm('진행 중인 게임을 끝내고 처음으로 돌아갈까요?')){s=null;render()}};
+const old=get('save');if(old&&old.v===3)s=old;render();
+</script>
+</body>
+</html>
